@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 import it.TaskExcep.InvalidPriorityException;
 import it.Enumeration.TaskStatus;
+import  it.annotation.NotNull;
 
 
 /**
@@ -13,9 +14,9 @@ import it.Enumeration.TaskStatus;
 public class Task implements Comparable<Task>{
     private static final String MSG = "[ERRORE] La priorita' deve essere compresa tra 1 e 5";
 
-    private TaskStatus status = TaskStatus.TODO;
+    @NotNull private TaskStatus status;
     private final int id;
-    private final String title;
+    @NotNull private final String title;
     private int priority;
     private final Set<String> tags;
     
@@ -27,6 +28,7 @@ public class Task implements Comparable<Task>{
             throw new InvalidPriorityException(MSG);
         }
         this.priority = priority;
+        this.status = TaskStatus.TODO;
     }
 
     //Getters
