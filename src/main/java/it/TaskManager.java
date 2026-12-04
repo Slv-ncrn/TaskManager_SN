@@ -50,6 +50,11 @@ public class TaskManager {
         this.taskList.add(task);
         return true;
     }
+    public void completeTask(int id) throws TaskNotFoundException{
+        final Task t = getTaskById(id);
+        t.markAsComplete();
+    }
+
 
     /**
      * Assign a new task to the {@key user }
@@ -97,6 +102,10 @@ public class TaskManager {
         throw new TaskNotFoundException(id);
     }
 
+    /**
+     * Method that generate a Set of tags from the {@tasklist}
+     * @return Set<String> from task.getTags()
+     */
     public Set<String> getAllUniqueTags() {
         Set<String> tagList = new HashSet<>();
         for (Task task : taskList) {

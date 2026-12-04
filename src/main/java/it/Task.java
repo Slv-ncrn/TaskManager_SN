@@ -7,6 +7,9 @@ import it.TaskExcep.InvalidPriorityException;
 import it.Enumeration.TaskStatus;
 
 
+/**
+ * Task
+ */
 public class Task implements Comparable<Task>{
     private static final String MSG = "[ERRORE] La priorita' deve essere compresa tra 1 e 5";
 
@@ -51,6 +54,13 @@ public class Task implements Comparable<Task>{
         return this.tags.remove(tag);
     }
 
+    /**
+     * Method that change the task status
+    */
+    public void markAsComplete() {
+        this.status = TaskStatus.COMPLETED;
+    }
+
     @Override 
     public int compareTo(Task other) {
         int priorityCompare = Integer.compare(other.getPriority(), getPriority());
@@ -84,5 +94,17 @@ public class Task implements Comparable<Task>{
      @Override 
      public String toString() {
         return "[" + getId() + "] " + getTitle() + " (Priorità: " + getPriority() + ") - Tag: [" + getTags() + "]";
+     }
+
+     public static String getMsg() {
+         return MSG;
+     }
+
+     public void setStatus(TaskStatus status) {
+         this.status = status;
+     }
+
+     public void setPriority(int priority) {
+         this.priority = priority;
      }
 }
