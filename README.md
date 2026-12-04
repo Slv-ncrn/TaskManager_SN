@@ -56,9 +56,3 @@ Per eseguire la suite di test con JUnit 5:
 ./gradlew test
 ```
 ```
-
----
-
-💾 Puoi salvare questo contenuto nel file `README.md`, fare il commit e spingerlo su GitHub.
-
-📂 Quando sei pronto, possiamo iniziare il modulo successivo su **Input/Output e File Management** per salvare e caricare i task su disco!
