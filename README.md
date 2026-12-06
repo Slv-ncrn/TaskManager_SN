@@ -55,4 +55,3 @@ Per eseguire la suite di test con JUnit 5:
 ```bash
 ./gradlew test
 ```
-```
