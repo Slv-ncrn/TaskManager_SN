@@ -96,10 +96,4 @@ public class SwingTaskView implements TaskView{
     public void showStatus(String status) {
         this.statusLabel.setText(status);
     }
-
-
-    // TEMPORANEO - DA ELIMINARE
-    public static void main(String[] args) {
-        new SwingTaskView().start();
-    }
 }
