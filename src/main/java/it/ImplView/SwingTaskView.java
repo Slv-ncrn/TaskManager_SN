@@ -2,7 +2,6 @@ package it.ImplView;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.awt.*;
 
 import javax.swing.*;
@@ -24,8 +23,6 @@ public class SwingTaskView implements TaskView{
     private final JTextField priorityField = new JTextField(3);
     private final JTextField idField = new JTextField(4);
     private final JLabel statusLabel = new JLabel("Pronto");
-
-    private List<String> cacheList = new ArrayList<>();
 
     public SwingTaskView() {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -72,9 +69,8 @@ public class SwingTaskView implements TaskView{
 
         buttonComplete.addActionListener(e -> {
             try {
-                int priorityTask = Integer.parseInt(this.priorityField.getText());
+                int priorityTask = Integer.parseInt(this.idField.getText());
                 observer.completeTask(priorityTask);
-                this.cacheList.remove(priorityTask);
             } catch (NumberFormatException ex) {
                 this.showError(ex.getMessage());
             }
@@ -89,12 +85,11 @@ public class SwingTaskView implements TaskView{
         this.observer = observer;
     }
     public void updateTaskList(List<Task> tasks) {
-        this.cacheList.addAll(cacheList);
-        String show = "";
-        for (String s : this.cacheList) {
-            show = "\t- " + s + "\n"; 
+        StringBuilder builder = new StringBuilder();
+        for (Task t : tasks) {
+            builder.append("\t- ").append(t).append("\n"); 
         }
-        this.taskArea.setText(show);
+        this.taskArea.setText(builder.toString());
     }
     public void showError(String msg) {
         JOptionPane.showMessageDialog(frame, "[ERROR] -> " + msg);
