@@ -1,11 +1,18 @@
 
 package it;
 
+import it.ImplView.SwingTaskView;
 import it.TaskExcep.InvalidPriorityException;
 import it.TaskExcep.TaskNotFoundException;
 
 public class MainTaskManager {
 
+    private final SwingTaskView mainFrame;
+
+    public MainTaskManager() {
+        this.mainFrame = new SwingTaskView();
+        this.mainFrame.start();
+    }
     private static void log(String msg) {
         System.out.println(msg);
     }
@@ -51,5 +58,7 @@ public class MainTaskManager {
         // 5. Statistiche Aggiornate
         log("\n--- Statistiche Finali ---");
         log(manager.getStats().stringTaskStats());
+
+        new MainTaskManager();
     }
 }
