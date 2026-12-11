@@ -48,7 +48,7 @@ Per avviare la classe demo da terminale:
 bash
 
 ```bash
-./gradlew run
+java -cp build/classes/java/main/ it.Controller.TaskController
 ```
 
 ### Esecuzione dei Test Unitari
